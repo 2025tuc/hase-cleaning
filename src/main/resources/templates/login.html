@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="layout/layout :: layout(~{::content})">
+
+<div th:fragment="content">	  
+	<div class="row justify-content-center">
+    	<div class="col-md-4">
+
+        	<h2 class="mb-4 text-center">ログイン</h2>
+
+        	<form th:action="@{/login}" method="post">
+
+	            <div class="mb-3">
+    	            <label class="form-label">ユーザー名</label>
+        	        <input type="text" name="username" class="form-control">
+            	</div>
+
+            	<div class="mb-3">
+                	<label class="form-label">パスワード</label>
+                	<input type="password" name="password" class="form-control">
+            	</div>
+
+            	<button type="submit" class="btn btn-primary w-100">
+                	ログイン
+            	</button>
+
+        	</form>
+
+        	<!-- エラー表示 -->
+        	<div th:if="${param.error}" class="alert alert-danger mt-3">
+            	ログインに失敗しました
+        	</div>
+
+    	</div>
+	</div>
+</div>
+
+</html>
